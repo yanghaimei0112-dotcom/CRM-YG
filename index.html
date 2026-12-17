@@ -2069,7 +2069,8 @@ function openCustomer(id,defaultStage){  editCustId=id||null;
   // 业务员不能改负责人（默认自己）；管理员可从已有用户里指定
   $("#c_owner").disabled=!isAdmin();
   $("#c_public").checked=!!c.isPublic;
-  $("#c_stage").value=c.stage||defaultStage||"潜在客户"; $("#c_attr").value=c.attr||"";
+  const _stgSel=$("#c_stage"); if(c.stage&&![..._stgSel.options].some(o=>o.value===c.stage)){const _o=document.createElement("option");_o.value=_o.textContent=c.stage;_stgSel.appendChild(_o);}   // 存量「已拜访」阶段客户保留显示原值
+  _stgSel.value=c.stage||defaultStage||"潜在客户"; $("#c_attr").value=c.attr||"";
   $("#c_region").value=c.region||""; $("#c_visited").value=c.visited||"未拜访"; setSourceSelect("#c_source",c.source||"");
   $("#c_contact").value=c.contact||""; $("#c_position").value=c.position||""; $("#c_phone").value=c.phone||"";
   $("#c_tradeContact").value=c.tradeContact||""; $("#c_tradePhone").value=c.tradePhone||"";
@@ -4077,11 +4078,11 @@ function clearAll(){
 
 /* ===================== Init ===================== */
 function initSelects(){
-  fillSelect($("#c_stage"),STAGES);fillSelect($("#c_attr"),ATTRS,"未设置");fillSelect($("#c_region"),REGIONS,"未设置");
+  fillSelect($("#c_stage"),STAGES.filter(s=>s!=="已拜访"));   // 「已拜访」不再作为阶段选项（拜访状态看「是否拜访」字段和已拜访类目）fillSelect($("#c_attr"),ATTRS,"未设置");fillSelect($("#c_region"),REGIONS,"未设置");
   fillSelect($("#c_position"),POSITIONS,"未设置");
   fillSelect($("#p_attr"),ATTRS,"未设置");fillSelect($("#p_region"),REGIONS,"未设置");
   fillSelect($("#v_result"),RESULTS,"未设置");
-  fillSelect($("#filterStage"),STAGES,"全部阶段");fillSelect($("#filterRegion"),REGIONS,"全部区域");
+  fillSelect($("#filterStage"),STAGES.filter(s=>s!=="已拜访"),"全部阶段");fillSelect($("#filterRegion"),REGIONS,"全部区域");
   fillSelect($("#filterAttr"),ATTRS,"全部属性");fillSelect($("#filterResult"),RESULTS,"全部结果");
   fillSelect($("#poolRegion"),REGIONS,"全部区域");fillSelect($("#poolAttr"),ATTRS,"全部属性");
   fillSelect($("#cs_region"),REGIONS,"未指定");fillSelect($("#caseRegion"),REGIONS,"全部地区");
